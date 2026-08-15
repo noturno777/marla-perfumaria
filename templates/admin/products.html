@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% set active = 'products' %}
+{% block title %}Produtos{% endblock %}
+{% block content %}
+<div class="a-topbar">
+  <div><h1>Produtos</h1><div class="sub">Gerencie o catálogo da loja — a foto enviada aqui aparece direto na loja</div></div>
+  <a class="btn btn-primary" href="{{ url_for('admin_product_new') }}"><i class="fa-solid fa-plus"></i> Novo Produto</a>
+</div>
+
+<div class="panel">
+  <table>
+    <thead><tr><th></th><th>Nome</th><th>Família</th><th>Preço</th><th>Estoque</th><th></th></tr></thead>
+    <tbody>
+      {% for p in products %}
+      <tr>
+        <td>
+          <div class="mini-thumb">
+            {% if p.image %}
+              <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+            {% else %}
+              <i class="fa-solid fa-spray-can-sparkles"></i>
+            {% endif %}
+          </div>
+        </td>
+        <td><strong>{{ p.name }}</strong><br><span style="color:var(--ink-soft);font-size:.75rem;">{{ p.cat }}</span></td>
+        <td>{{ p.family }}</td>
+        <td>R$ {{ '%.2f'|format(p.price)|replace('.',',') }}</td>
+        <td>{{ p.stock }}</td>
+        <td style="text-align:right;white-space:nowrap;">
+          <a class="icon-action" href="{{ url_for('admin_product_edit', pid=p.id) }}"><i class="fa-solid fa-pen"></i></a>
+          <form method="POST" action="{{ url_for('admin_product_delete', pid=p.id) }}" style="display:inline;" onsubmit="return confirm('Remover este produto do catálogo?');">
+            <button class="icon-action" type="submit"><i class="fa-solid fa-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+      {% if not products %}
+      <tr><td colspan="6" style="text-align:center;color:var(--ink-soft);padding:26px;">Nenhum produto cadastrado.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

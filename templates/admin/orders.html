@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% set active = 'orders' %}
+{% block title %}Pedidos{% endblock %}
+{% block content %}
+<div class="a-topbar">
+  <div><h1>Pedidos</h1><div class="sub">Acompanhe e atualize os pedidos recebidos</div></div>
+</div>
+
+<div class="panel">
+  <table>
+    <thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th>Pagamento</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>
+      {% if not orders %}
+      <tr><td colspan="6" style="text-align:center;color:var(--ink-soft);padding:26px;">Nenhum pedido ainda.</td></tr>
+      {% endif %}
+      {% for o in orders %}
+      <tr>
+        <td><strong>{{ o.id }}</strong><br><span style="font-size:.72rem;color:var(--ink-soft);">{{ o.date[:10] }}</span></td>
+        <td>{{ o.customer }}<br><span style="font-size:.72rem;color:var(--ink-soft);">{{ o.phone }}</span></td>
+        <td>{{ o['items']|sum(attribute='qty') }} item(ns)</td>
+        <td>{{ o.payment }}</td>
+        <td>R$ {{ '%.2f'|format(o.total)|replace('.',',') }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('admin_order_status', oid=o.id) }}" onchange="this.submit()">
+            <select class="small" name="status">
+              {% for s in ['Pendente','Pago','Enviado','Entregue','Cancelado'] %}
+              <option {{ 'selected' if o.status==s else '' }}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

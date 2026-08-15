@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rastrear Pedido — Marla Perfumaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <div class="container nav-row">
+    <a class="logo" href="{{ url_for('store') }}">MARLA<span>Perfumaria</span></a>
+    <nav class="links">
+      {% if current_customer %}<a href="{{ url_for('account_orders') }}">Meus Pedidos</a>{% else %}<a href="{{ url_for('account_login') }}">Entrar</a>{% endif %}
+    </nav>
+  </div>
+</header>
+
+<section style="padding:60px 0;">
+  <div class="container" style="max-width:560px;">
+    <span class="eyebrow">Acompanhe sua entrega</span>
+    <h1 class="serif" style="font-size:2.2rem;margin:8px 0 30px;">Rastrear Pedido</h1>
+
+    <div class="panel">
+      <form method="POST">
+        <div class="form-row">
+          <div class="field"><label>Número do pedido</label><input name="order_id" placeholder="MP123456" required></div>
+          <div class="field"><label>Telefone usado na compra</label><input name="phone" placeholder="(99) 99999-9999" required></div>
+        </div>
+        {% if error %}<div class="err">{{ error }}</div>{% endif %}
+        <button class="btn btn-primary full-btn" type="submit" style="margin-top:10px;"><i class="fa-solid fa-magnifying-glass"></i> Rastrear</button>
+      </form>
+    </div>
+
+    {% if order %}
+    {% set steps = ['Pendente','Pago','Enviado','Entregue'] %}
+    <div class="order-card">
+      <div class="order-card-head">
+        <div><h4>Pedido {{ order.id }}</h4><div class="sub">{{ order.date[:10] }} · {{ order.payment }}</div></div>
+        <span class="status-pill {{ order.status|lower }}">{{ order.status }}</span>
+      </div>
+      {% if order.status != 'Cancelado' %}
+      <div class="timeline">
+        {% for s in steps %}
+        {% set done = steps.index(s) <= steps.index(order.status) if order.status in steps else false %}
+        <div class="tl-step {{ 'done' if done else '' }}">
+          <div class="tl-line"></div>
+          <div class="tl-dot"></div>
+          <div class="tl-label">{{ s }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div style="font-size:.82rem;color:#8a2c2c;">Este pedido foi cancelado.</div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+</body>
+</html>

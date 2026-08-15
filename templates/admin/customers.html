@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% set active = 'customers' %}
+{% block title %}Clientes{% endblock %}
+{% block content %}
+<div class="a-topbar">
+  <div><h1>Clientes</h1><div class="sub">Quem já criou conta na loja — bloqueie quem não deve ter acesso</div></div>
+</div>
+
+<div class="panel">
+  <table>
+    <thead><tr><th></th><th>Nome</th><th>Usuário</th><th>E-mail</th><th>Origem</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% if not customers %}
+      <tr><td colspan="7" style="text-align:center;color:var(--ink-soft);padding:26px;">Nenhum cliente cadastrado ainda.</td></tr>
+      {% endif %}
+      {% for u in customers %}
+      <tr>
+        <td>
+          <div class="mini-thumb">
+            {% if u.photo %}
+              <img src="{{ url_for('static', filename='uploads/' + u.photo) }}" alt="{{ u.name }}">
+            {% elif u.photo_url %}
+              <img src="{{ u.photo_url }}" alt="{{ u.name }}">
+            {% else %}
+              <i class="fa-solid fa-user"></i>
+            {% endif %}
+          </div>
+        </td>
+        <td><strong>{{ u.name }}</strong></td>
+        <td>@{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ 'Google' if u.provider == 'google' else 'E-mail' }}</td>
+        <td><span class="status-pill {{ 'pago' if u.status=='Ativo' else 'cancelado' }}">{{ u.status }}</span></td>
+        <td style="text-align:right;">
+          <form method="POST" action="{{ url_for('admin_customer_status', uid=u.id) }}">
+            <button class="btn {{ 'btn-dark' if u.status=='Ativo' else 'btn-primary' }} small-btn" type="submit">
+              {{ 'Bloquear' if u.status=='Ativo' else 'Reativar' }}
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

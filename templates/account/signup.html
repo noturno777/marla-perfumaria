@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criar conta — Marla Perfumaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card" style="max-width:420px;">
+      <i class="fa-solid fa-spray-can-sparkles"></i>
+      <h2>Criar conta</h2>
+      <p>Cadastre-se para comprar e acompanhar seus pedidos na Marla Perfumaria</p>
+
+      {% if google_login_enabled %}
+      <a href="{{ url_for('account_google_login') }}" class="btn btn-ghost full-btn" style="border-color:var(--line);color:var(--ink);margin-bottom:16px;">
+        <i class="fa-brands fa-google"></i> Continuar com o Google
+      </a>
+      <div style="font-size:.7rem;color:var(--ink-soft);margin-bottom:16px;">ou preencha seus dados</div>
+      {% endif %}
+
+      <form method="POST" enctype="multipart/form-data" style="text-align:left;">
+        <div class="image-upload-box" style="padding:14px;margin-bottom:14px;">
+          <i class="fa-solid fa-camera"></i>
+          <div class="ph">Foto de perfil (opcional)</div>
+          <input type="file" name="photo" accept=".png,.jpg,.jpeg,.webp" style="margin-top:10px;">
+        </div>
+        <div class="field" style="margin-bottom:12px;"><label>Nome completo</label><input name="name" required></div>
+        <div class="field" style="margin-bottom:12px;"><label>Nome de usuário</label><input name="username" placeholder="ex: ana.perfumes" required></div>
+        <div class="field" style="margin-bottom:12px;"><label>E-mail</label><input type="email" name="email" required></div>
+        <div class="field" style="margin-bottom:8px;"><label>Senha</label><input type="password" name="password" required></div>
+        <div class="err">{{ error or '' }}</div>
+        <button class="btn btn-primary full-btn" type="submit" style="margin-top:10px;">Criar conta</button>
+      </form>
+      <div style="margin-top:18px;font-size:.8rem;color:var(--ink-soft);">
+        Já tem conta? <a href="{{ url_for('account_login') }}" style="color:var(--lilac);font-weight:600;">Entrar</a>
+      </div>
+      <div style="margin-top:10px;"><a href="{{ url_for('store') }}" style="font-size:.76rem;color:var(--ink-soft);"><i class="fa-solid fa-arrow-left"></i> Voltar à loja</a></div>
+    </div>
+  </div>
+</body>
+</html>

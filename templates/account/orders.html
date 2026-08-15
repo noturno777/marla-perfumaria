@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus Pedidos — Marla Perfumaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <div class="container nav-row">
+    <a class="logo" href="{{ url_for('store') }}">MARLA<span>Perfumaria</span></a>
+    <nav class="links">
+      <a href="{{ url_for('account_profile') }}">Meu Perfil</a>
+      <a href="{{ url_for('track_order') }}">Rastrear Pedido</a>
+      <a href="{{ url_for('account_logout') }}">Sair</a>
+    </nav>
+  </div>
+</header>
+
+<section style="padding:60px 0;">
+  <div class="container" style="max-width:720px;">
+    <span class="eyebrow">Minha conta</span>
+    <h1 class="serif" style="font-size:2.2rem;margin:8px 0 30px;">Meus Pedidos</h1>
+
+    {% if not orders %}
+    <div class="empty-state"><i class="fa-solid fa-bag-shopping"></i><p>Você ainda não fez nenhum pedido.</p></div>
+    {% endif %}
+
+    {% set steps = ['Pendente','Pago','Enviado','Entregue'] %}
+    {% for o in orders %}
+    <div class="order-card">
+      <div class="order-card-head">
+        <div><h4>Pedido {{ o.id }}</h4><div class="sub">{{ o.date[:10] }} · {{ o.payment }} · R$ {{ '%.2f'|format(o.total)|replace('.',',') }}</div></div>
+        <span class="status-pill {{ o.status|lower }}">{{ o.status }}</span>
+      </div>
+      {% if o.status != 'Cancelado' %}
+      <div class="timeline">
+        {% for s in steps %}
+        {% set done = steps.index(s) <= steps.index(o.status) if o.status in steps else false %}
+        <div class="tl-step {{ 'done' if done else '' }}">
+          <div class="tl-line"></div>
+          <div class="tl-dot"><i class="fa-solid fa-check" style="display:none;"></i></div>
+          <div class="tl-label">{{ s }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div style="font-size:.82rem;color:#8a2c2c;">Este pedido foi cancelado.</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+</body>
+</html>

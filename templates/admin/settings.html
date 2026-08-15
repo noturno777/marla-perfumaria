@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% set active = 'settings' %}
+{% block title %}Configurações{% endblock %}
+{% block content %}
+<div class="a-topbar"><div><h1>Configurações</h1><div class="sub">Dados da loja e acesso admin</div></div></div>
+
+<div class="panel" style="max-width:480px;">
+  <div class="panel-head"><h3>Loja</h3></div>
+  <form method="POST">
+    <div class="field" style="margin-bottom:14px;"><label>Nome da loja</label><input class="small" style="width:100%;" name="store_name" value="{{ settings.store_name }}"></div>
+    <div class="field" style="margin-bottom:14px;"><label>WhatsApp</label><input class="small" style="width:100%;" name="whatsapp" value="{{ settings.whatsapp }}"></div>
+    <div class="field" style="margin-bottom:18px;"><label>Nova senha do admin</label><input class="small" style="width:100%;" type="password" name="new_password" placeholder="Deixe em branco para manter"></div>
+    <button class="btn btn-dark" type="submit"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+  </form>
+</div>
+{% endblock %}

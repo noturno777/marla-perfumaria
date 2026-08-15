@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ settings.store_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+  <div class="container nav-row">
+    <div class="logo">MARLA<span>Perfumaria</span></div>
+    <nav class="links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#familias">Famílias Olfativas</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-actions">
+      {% if current_customer %}
+        <a class="icon-btn" href="{{ url_for('account_orders') }}" title="Meus pedidos"><i class="fa-solid fa-truck-fast"></i></a>
+        <a class="icon-btn" href="{{ url_for('account_profile') }}" title="{{ current_customer.name }}">
+          {% if current_customer.photo %}
+            <img src="{{ url_for('static', filename='uploads/' + current_customer.photo) }}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;">
+          {% elif current_customer.photo_url %}
+            <img src="{{ current_customer.photo_url }}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;">
+          {% else %}
+            <i class="fa-solid fa-circle-user"></i>
+          {% endif %}
+        </a>
+      {% else %}
+        <a class="icon-btn" href="{{ url_for('account_login') }}" title="Entrar"><i class="fa-regular fa-circle-user"></i></a>
+      {% endif %}
+      <button class="icon-btn" onclick="openCart()"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="mist" style="width:120px;height:120px;top:15%;left:60%;"></div>
+  <div class="mist" style="width:70px;height:70px;top:60%;left:75%;animation-delay:2s;"></div>
+  <div class="mist" style="width:50px;height:50px;top:35%;left:85%;animation-delay:4s;"></div>
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow">Coleção Assinatura</span>
+      <h1>Um perfume é a<br><em>memória</em> que se veste</h1>
+      <p>Fragrâncias autorais e produtos de beleza selecionados para quem entende que o cheiro certo muda o dia inteiro. Envio para todo o Brasil.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="#catalogo" class="btn btn-primary"><i class="fa-solid fa-spray-can-sparkles"></i> Ver Coleção</a>
+        <a href="#familias" class="btn btn-ghost">Famílias Olfativas</a>
+      </div>
+    </div>
+    <div class="bottle-stage">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="bottle"><div class="cap"></div><div class="neck"></div><div class="body"></div></div>
+      <div class="hero-tags" style="top:10%;left:0;"><span class="tag-float">âmbar</span></div>
+      <div class="hero-tags" style="bottom:14%;right:0;"><span class="tag-float" style="animation-delay:1.5s;">jasmim</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container">
+    <div><i class="fa-solid fa-truck-fast"></i><span>Entrega para todo o Brasil</span></div>
+    <div><i class="fa-solid fa-lock"></i><span>Pagamento 100% seguro</span></div>
+    <div><i class="fa-solid fa-leaf"></i><span>Produtos originais e selecionados</span></div>
+    <div><i class="fa-solid fa-rotate-left"></i><span>Troca em até 7 dias</span></div>
+  </div>
+</section>
+
+<section class="families" id="familias">
+  <div class="container">
+    <span class="eyebrow">Explore por</span>
+    <h2>Famílias Olfativas</h2>
+    <div class="family-chips" id="familyChips">
+      <button class="chip active" onclick="filterFamily('Todas')"><i class="fa-solid fa-star"></i>Todas</button>
+      {% for f in families %}
+      <button class="chip" onclick="filterFamily('{{ f }}')"><i class="fa-solid fa-droplet"></i>{{ f }}</button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalogo">
+  <div class="container">
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">MARLA<span>Perfumaria</span></div>
+        <p>Perfumaria e beleza com curadoria própria. Fragrâncias que contam histórias — a sua, principalmente.</p>
+        <div class="pay-icons">
+          <span><i class="fa-brands fa-pix"></i> Pix</span>
+          <span><i class="fa-regular fa-credit-card"></i> Cartão de Crédito</span>
+        </div>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#familias">Famílias</a></li><li><a href="#">Novidades</a></li></ul>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <ul><li><a href="#">Trocas e devoluções</a></li><li><a href="#">Prazo de entrega</a></li><li><a href="#">Fale conosco</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><i class="fa-brands fa-whatsapp"></i> {{ settings.whatsapp }}</li>
+          <li><i class="fa-regular fa-envelope"></i> contato@marla.com.br</li>
+          <li><i class="fa-solid fa-location-dot"></i> Santa Inês, MA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 {{ settings.store_name }}. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h3>Sua Sacola</h3><button class="close-btn" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" style="display:none;">
+    <div class="sum-row"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+    <div class="sum-row"><span>Frete</span><span>Grátis</span></div>
+    <div class="sum-row total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+    <button class="btn btn-primary full-btn" onclick="openCheckout()"><i class="fa-solid fa-lock"></i> Finalizar Compra</button>
+  </div>
+</div>
+
+<div class="modal" id="productModal">
+  <div class="modal-box wide">
+    <button class="modal-close" onclick="closeModal('productModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="pm-grid" id="pmContent"></div>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-box wide">
+    <button class="modal-close" onclick="closeModal('checkoutModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="checkout-body">
+      <h2>Finalizar Compra</h2>
+      <div class="form-row">
+        <div class="field"><label>Nome completo</label><input id="ckName" placeholder="Seu nome"></div>
+        <div class="field"><label>Telefone / WhatsApp</label><input id="ckPhone" placeholder="(99) 99999-9999"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>E-mail</label><input id="ckEmail" placeholder="voce@email.com"></div>
+        <div class="field"><label>CPF</label><input id="ckCpf" placeholder="000.000.000-00"></div>
+      </div>
+      <label style="font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);">Endereço de entrega</label>
+      <div class="form-row" style="margin-top:8px;">
+        <div class="field"><label>Rua</label><input id="ckStreet" placeholder="Nome da rua"></div>
+        <div class="field"><label>Número</label><input id="ckNumber" placeholder="Nº"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Bairro</label><input id="ckNeighborhood" placeholder="Bairro"></div>
+        <div class="field"><label>CEP</label><input id="ckZip" placeholder="00000-000"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Cidade</label><input id="ckCity" placeholder="Cidade"></div>
+        <div class="field"><label>Estado</label><input id="ckState" placeholder="UF" maxlength="2"></div>
+      </div>
+
+      <label style="font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);">Forma de pagamento</label>
+      <div class="pay-methods" style="grid-template-columns:repeat(2,1fr);">
+        <div class="pay-method active" data-pay="pix" onclick="selectPay('pix')"><i class="fa-brands fa-pix"></i>Pix</div>
+        <div class="pay-method" data-pay="credit" onclick="selectPay('credit')"><i class="fa-regular fa-credit-card"></i>Cartão de Crédito</div>
+      </div>
+
+      <div class="pay-detail" id="payPix">
+        <div class="pix-box">
+          <div class="qr"></div>
+          <div>Escaneie o QR Code no app do seu banco</div>
+          <div class="pix-code">00020126580014BR.GOV.BCB.PIX0136marla-perfumaria-chave-pix-exemplo5204000053039865802BR5913MARLA PERFUM6009SAO PAULO62070503***6304ABCD</div>
+          <div style="margin-top:10px;font-size:.72rem;">5% de desconto aplicado no Pix ✨</div>
+        </div>
+      </div>
+      <div class="pay-detail hidden" id="payCredit">
+        <div class="form-row"><div class="field full" style="grid-column:1/-1;"><label>Número do cartão</label><input placeholder="0000 0000 0000 0000"></div></div>
+        <div class="form-row">
+          <div class="field"><label>Nome no cartão</label><input placeholder="Como está no cartão"></div>
+          <div class="field"><label>Validade</label><input placeholder="MM/AA"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>CVV</label><input placeholder="000"></div>
+          <div class="field"><label>Parcelas</label>
+            <select id="installSel"><option>1x sem juros</option><option>2x sem juros</option><option>3x sem juros</option><option>4x com juros</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="sum-row total" style="margin-top:22px;"><span>Total</span><span id="ckTotal">R$ 0,00</span></div>
+      <button class="btn btn-primary full-btn" onclick="finalizeOrder()"><i class="fa-solid fa-check"></i> Confirmar Pedido</button>
+    </div>
+  </div>
+</div>
+
+{% if not current_customer %}
+<div class="modal" id="welcomeModal">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-close" onclick="closeModal('welcomeModal');dismissWelcome();"><i class="fa-solid fa-xmark"></i></button>
+    <div class="checkout-body" style="text-align:center;">
+      <i class="fa-solid fa-spray-can-sparkles" style="font-size:1.8rem;color:var(--lilac);margin-bottom:14px;"></i>
+      <h2 style="margin-bottom:8px;">Bem-vinda(o) à Marla</h2>
+      <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:24px;">Crie sua conta para acompanhar seus pedidos em tempo real e ter uma experiência personalizada. Você também pode continuar navegando sem conta.</p>
+      {% if google_login_enabled %}
+      <a href="{{ url_for('account_google_login') }}" class="btn btn-ghost full-btn" style="border-color:var(--line);color:var(--ink);margin-bottom:12px;"><i class="fa-brands fa-google"></i> Continuar com o Google</a>
+      {% endif %}
+      <a href="{{ url_for('account_signup') }}" class="btn btn-primary full-btn" style="margin-bottom:12px;">Criar conta</a>
+      <button class="btn btn-ghost full-btn" style="border-color:var(--line);color:var(--ink-soft);" onclick="closeModal('welcomeModal');dismissWelcome();">Continuar navegando sem conta</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+<script>
+  window.PRODUCTS = {{ products | tojson }};
+  window.CUSTOMER_LOGGED = {{ 'true' if current_customer else 'false' }};
+</script>
+<script src="{{ url_for('static', filename='js/store.js') }}"></script>
+</body>
+</html>

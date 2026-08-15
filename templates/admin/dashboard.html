@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% set active = 'dash' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="a-topbar">
+  <div><h1>Dashboard</h1><div class="sub">Visão geral da loja</div></div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card"><div class="top"><i class="fa-solid fa-sack-dollar"></i></div><div class="val">R$ {{ '%.2f'|format(total_sales)|replace('.',',') }}</div><div class="lbl">Vendas totais</div></div>
+  <div class="stat-card"><div class="top"><i class="fa-solid fa-receipt"></i></div><div class="val">{{ orders|length }}</div><div class="lbl">Pedidos recentes</div></div>
+  <div class="stat-card"><div class="top"><i class="fa-solid fa-flask"></i></div><div class="val">{{ products|length }}</div><div class="lbl">Produtos ativos</div></div>
+  <div class="stat-card"><div class="top"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="val">{{ low_stock }}</div><div class="lbl">Estoque baixo</div></div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h3>Últimos Pedidos</h3></div>
+  <table>
+    <thead><tr><th>Pedido</th><th>Cliente</th><th>Pagamento</th><th>Status</th><th>Total</th></tr></thead>
+    <tbody>
+      {% if not orders %}
+      <tr><td colspan="5" style="text-align:center;color:var(--ink-soft);padding:26px;">Nenhum pedido ainda.</td></tr>
+      {% endif %}
+      {% for o in orders %}
+      <tr>
+        <td><strong>{{ o.id }}</strong></td>
+        <td>{{ o.customer }}</td>
+        <td>{{ o.payment }}</td>
+        <td><span class="status-pill {{ o.status|lower }}">{{ o.status }}</span></td>
+        <td>R$ {{ '%.2f'|format(o.total)|replace('.',',') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

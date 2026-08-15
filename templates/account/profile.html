@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Perfil — Marla Perfumaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <div class="container nav-row">
+    <a class="logo" href="{{ url_for('store') }}">MARLA<span>Perfumaria</span></a>
+    <nav class="links">
+      <a href="{{ url_for('account_orders') }}">Meus Pedidos</a>
+      <a href="{{ url_for('track_order') }}">Rastrear Pedido</a>
+      <a href="{{ url_for('account_logout') }}">Sair</a>
+    </nav>
+  </div>
+</header>
+
+<section style="padding:60px 0;">
+  <div class="container" style="max-width:520px;">
+    <span class="eyebrow">Minha conta</span>
+    <h1 class="serif" style="font-size:2.2rem;margin:8px 0 30px;">Meu Perfil</h1>
+
+    <div class="panel">
+      {% if success %}<div style="background:#d6ecd9;color:#2c6b3a;padding:10px 14px;border-radius:6px;font-size:.82rem;margin-bottom:16px;">{{ success }}</div>{% endif %}
+      {% if error %}<div class="err" style="margin-bottom:14px;">{{ error }}</div>{% endif %}
+
+      <form method="POST" enctype="multipart/form-data">
+        <div class="image-upload-box">
+          {% if user.photo %}
+            <img src="{{ url_for('static', filename='uploads/' + user.photo) }}" alt="{{ user.name }}">
+          {% elif user.photo_url %}
+            <img src="{{ user.photo_url }}" alt="{{ user.name }}">
+          {% else %}
+            <i class="fa-solid fa-user"></i>
+          {% endif %}
+          <div class="ph">Trocar foto de perfil</div>
+          <input type="file" name="photo" accept=".png,.jpg,.jpeg,.webp" style="margin-top:10px;">
+        </div>
+
+        <div class="field" style="margin:16px 0;"><label>Nome completo</label><input name="name" value="{{ user.name }}"></div>
+        <div class="field" style="margin-bottom:16px;"><label>Nome de usuário</label><input name="username" value="{{ user.username }}"></div>
+        <div class="field" style="margin-bottom:20px;"><label>E-mail</label><input value="{{ user.email }}" disabled style="opacity:.6;"></div>
+
+        <button class="btn btn-primary full-btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button>
+      </form>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marla Admin — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+  <div class="login-wrap">
+    <div class="login-card">
+      <i class="fa-solid fa-spray-can-sparkles"></i>
+      <h2>Marla Admin</h2>
+      <p>Acesso restrito à equipe da loja</p>
+      <form method="POST">
+        <input type="password" name="password" placeholder="Senha de acesso" autofocus>
+        <div class="err">{{ error or '' }}</div>
+        <button class="btn btn-primary full-btn" type="submit">Entrar</button>
+      </form>
+      <div style="margin-top:16px;"><a href="{{ url_for('store') }}" style="font-size:.76rem;color:var(--ink-soft);"><i class="fa-solid fa-arrow-left"></i> Voltar à loja</a></div>
+    </div>
+  </div>
+</body>
+</html>

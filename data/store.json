@@ -1,0 +1,127 @@
+{
+  "products": [
+    {
+      "id": "p1",
+      "name": "Nuit Lilás",
+      "family": "Oriental",
+      "cat": "Perfume",
+      "price": 249.9,
+      "stock": 18,
+      "desc": "Um oriental envolvente para noites longas.",
+      "top": "Bergamota, Pimenta rosa",
+      "heart": "Jasmim, Íris",
+      "base": "Âmbar, Baunilha, Almíscar",
+      "image": null
+    },
+    {
+      "id": "p2",
+      "name": "Aura Cítrica",
+      "family": "Cítrico",
+      "cat": "Perfume",
+      "price": 189.9,
+      "stock": 24,
+      "desc": "Frescor cítrico para o dia a dia.",
+      "top": "Limão siciliano, Bergamota",
+      "heart": "Flor de laranjeira",
+      "base": "Cedro, Almíscar branco",
+      "image": null
+    },
+    {
+      "id": "p3",
+      "name": "Bosque Lunar",
+      "family": "Amadeirado",
+      "cat": "Perfume",
+      "price": 279.9,
+      "stock": 12,
+      "desc": "Madeiras nobres com toque sensual.",
+      "top": "Cardamomo",
+      "heart": "Sândalo, Íris",
+      "base": "Patchouli, Vetiver",
+      "image": null
+    },
+    {
+      "id": "p4",
+      "name": "Rosa Prívé",
+      "family": "Floral",
+      "cat": "Perfume",
+      "price": 229.9,
+      "stock": 20,
+      "desc": "Buquê floral clássico e elegante.",
+      "top": "Pera, Bergamota",
+      "heart": "Rosa búlgara, Peônia",
+      "base": "Almíscar, Madeira de cedro",
+      "image": null
+    },
+    {
+      "id": "p5",
+      "name": "Gourmand Doré",
+      "family": "Gourmand",
+      "cat": "Perfume",
+      "price": 259.9,
+      "stock": 15,
+      "desc": "Adocicado quente com fundo amadeirado.",
+      "top": "Framboesa, Bergamota",
+      "heart": "Praline, Flor de laranjeira",
+      "base": "Baunilha, Fava tonka",
+      "image": null
+    },
+    {
+      "id": "p6",
+      "name": "Splash Verão Lilás",
+      "family": "Cítrico",
+      "cat": "Body Splash",
+      "price": 79.9,
+      "stock": 40,
+      "desc": "Refrescância leve para o corpo.",
+      "top": "Toranja, Hortelã",
+      "heart": "Flor de lótus",
+      "base": "Almíscar suave",
+      "image": null
+    },
+    {
+      "id": "p7",
+      "name": "Hidratante Íris Branca",
+      "family": "Floral",
+      "cat": "Hidratante",
+      "price": 69.9,
+      "stock": 30,
+      "desc": "Hidratação profunda com perfume floral.",
+      "top": "Pétala de íris",
+      "heart": "Algodão",
+      "base": "Manteiga de karité",
+      "image": null
+    },
+    {
+      "id": "p8",
+      "name": "Kit Descoberta Marla",
+      "family": "Amadeirado Aromático",
+      "cat": "Kit",
+      "price": 159.9,
+      "stock": 10,
+      "desc": "Miniaturas das fragrâncias mais amadas.",
+      "top": "Variado",
+      "heart": "Variado",
+      "base": "Variado",
+      "image": null
+    }
+  ],
+  "orders": [],
+  "settings": {
+    "store_name": "Marla Perfumaria",
+    "whatsapp": "(99) 99999-9999",
+    "admin_password": "marla123"
+  },
+  "users": [
+    {
+      "id": "u452e4754",
+      "name": "noturno",
+      "username": "noturno",
+      "email": "noturno3431@gmail.com",
+      "password_hash": "scrypt:32768:8:1$UpyPv3U8R8Mz3sOK$a3b5fb3040fd28f9ef2749bcae28108d451d8969a786d9285121f90d9ef4daec3c7a92997f2ec523517754618807e88f4a7b6dc44128e57d370aa90eea1a3273",
+      "photo": null,
+      "status": "Ativo",
+      "provider": "local",
+      "created_at": "2026-08-15T12:37:06"
+    }
+  ]
+}
